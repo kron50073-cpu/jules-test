@@ -1,0 +1,78 @@
+# Jules Tech Stack & AI Agent Development Roadmap
+
+This document outlines the architecture and technology stack powering **Jules** (an autonomous AI software engineering agent) and provides a comprehensive roadmap for Computer Science graduates who wish to build their own AI agents from scratch.
+
+---
+
+## Part 1: Tech Stack Behind Jules
+
+Jules is an AI software engineering agent designed to explore codebases, formulate execution plans, run bash commands, edit files safely, perform tests, and submit code changes via automated PR workflows.
+
+### 1. Large Language Models (LLMs) & Foundation Models
+* **Core Model:** Advanced multimodal Large Language Models (e.g., Gemini / PaLM family models) trained or fine-tuned for code generation, reasoning, instruction following, and tool usage.
+* **Function Calling / Tool Use:** Native function calling capabilities that structured LLM output into JSON payloads matching agent tool declarations.
+
+### 2. Agent Orchestration Framework & Control Loop
+* **ReAct Architecture (Reasoning + Acting):** An iterative loop where the agent:
+  1. Observes environment state (file content, tool execution output).
+  2. Thinks and plans (reasoning step via prompt context).
+  3. Takes actions (calling tool functions like `read_file`, `write_file`, `run_in_bash_session`).
+* **Planning & Execution Engine:** Explicit state management tools (`set_plan`, `plan_step_complete`) that structure multi-step tasks into actionable subtasks.
+* **Context Window & Memory Management:** Context truncation, summarization, and file retrieval systems to handle large repositories without exceeding model token limits.
+
+### 3. Execution Environment & Sandbox Isolation
+* **Containerized Sandbox:** Isolated Docker/Linux container environments providing bash access, network controls, and resource limits to safely execute user/code commands without host compromise.
+* **State Management:** Tracking workspace git state, diff generation, file system monitoring, and environment teardown/reset functionality.
+
+### 4. Tool APIs & System Integrations
+* **File System Operations:** Precision file operations (`read_file`, `write_file`, targeted `replace_with_git_merge_diff`, `delete_file`).
+* **Terminal & Process Management:** Subprocess execution handling long-running background tasks, background server management, process discovery, and port binding (`run_in_bash_session`).
+* **Frontend Verification & Media Tools:** Headless browser integration (e.g., Playwright/Puppeteer) to take visual screenshots, record webm videos, and read visual outputs (`read_media_file`, `frontend_verification_instructions`).
+* **Git & Version Control Integration:** Automated git branch management, merge conflict handling, diff generation, and pull request submission integrations.
+
+---
+
+## Part 2: What a CS Graduate Must Learn to Build AI Agents
+
+Building autonomous AI agents requires a blend of traditional Computer Science fundamentals, modern Machine Learning concepts, and software engineering practices. Below is a structured curriculum.
+
+### 1. Fundamentals of Large Language Models (LLMs)
+* **Transformer Architecture:** Self-attention mechanisms, positional encodings, encoder-decoder vs. decoder-only models.
+* **Tokenization & Embeddings:** BPE/WordPiece tokenization, vector embeddings, cosine similarity, semantic search.
+* **Prompt Engineering & In-Context Learning:** Few-shot prompting, System prompts, Chain-of-Thought (CoT), Tree of-Thoughts (ToT).
+* **Fine-tuning vs. RAG:** Parameter-Efficient Fine-Tuning (PEFT, LoRA) vs. Retrieval-Augmented Generation (RAG).
+
+### 2. Agentic Architectures & Paradigms
+* **ReAct Framework:** Implementing the Thought-Action-Observation loop in code.
+* **Tool / Function Calling:** Structuring JSON schemas for API functions, handling parsing errors, and feeding execution output back to the LLM.
+* **Multi-Agent Systems:** Agent communication protocols, supervisor-worker hierarchies, sub-agent delegation.
+* **State Machine & Graph-based Control Flow:** Using frameworks like LangGraph, AutoGen, or building custom state machines to prevent loop divergence.
+
+### 3. Memory & Knowledge Retrieval (RAG & Vector Databases)
+* **Short-Term Context:** Window management, sliding context windows, message compaction/summarization.
+* **Long-Term Memory:** Vector Databases (Pinecone, Qdrant, Milvus, ChromaDB, pgvector) for storing past interactions and external documentation.
+* **Retrieval Techniques:** Hybrid search (Dense + Sparse/BM25), reranking (Cohere Rerank), chunking strategies (semantic chunking, sliding windows).
+
+### 4. Infrastructure, Sandboxing & Security
+* **Containerization & Isolation:** Docker, microVMs (Firecracker, gVisor) to run untrusted agent-generated code safely.
+* **Security & Guardrails:** Prompt injection mitigation, input/output validation, rate limiting, and resource quotas.
+* **Observability & Tracing:** Monitoring agent steps, token usage, latency, and debug logging using tools like LangSmith, Phoenix, or OpenTelemetry.
+
+### 5. Hands-On Project Progression
+1. **Level 1 (Basic Bot):** Build a CLI script using OpenAI/Gemini API with custom functions (e.g., weather lookup, calculator).
+2. **Level 2 (RAG Agent):** Build a Q&A agent over custom PDF/markdown documents using a vector database.
+3. **Level 3 (ReAct Coding Agent):** Build a basic coding agent that reads local files, runs python scripts in a sandbox, and fixes errors iteratively.
+4. **Level 4 (Full Stack Autonomous Agent):** Build a web-connected multi-agent system that plans, executes, verifies visually using Playwright, and opens PRs on GitHub.
+
+---
+
+## Summary Checklist for CS Graduates
+
+| Domain | Key Skills / Tools to Master |
+|---|---|
+| **Languages** | Python, TypeScript/JavaScript, Bash |
+| **LLM APIs & SDKs** | OpenAI API, Google GenAI SDK, Anthropic SDK |
+| **Agent Frameworks** | LangChain, LangGraph, AutoGen, LlamaIndex, CrewAI |
+| **Databases** | PostgreSQL (pgvector), ChromaDB, Qdrant |
+| **DevOps & Security** | Docker, Linux CLI, Git API, Sandboxing primitives |
+| **Testing & Evaluation** | Ragas, DeepEval, Playwright/Puppeteer |
